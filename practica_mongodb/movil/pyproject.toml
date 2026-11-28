@@ -1,0 +1,23 @@
+[project]
+name = "cancha-movil"
+version = "1.2.0"
+requires-python = ">=3.10"
+dependencies = ["flet==0.86.5", "httpx>=0.27,<1"]
+
+[tool.flet]
+org = "com.cancha"
+product = "Cancha"
+build_number = 3
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+
+[tool.flet.android.manifest_application]
+usesCleartextTraffic = "true"
+
+[tool.flet.flutter.pubspec.dependency_overrides]
+# Android plugins generate JNI bindings for the 1.2 API.
+jni = "1.2.1"
